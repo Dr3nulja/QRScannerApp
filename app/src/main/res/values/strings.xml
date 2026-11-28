@@ -5,6 +5,21 @@
     <string name="house_list_title">Vali maja</string>
     <string name="house_list_subtitle">Puuduta maja, kus täna töötad.</string>
     <string name="house_list_loading">Laen majade nimekirja...</string>
+    <string name="app_version">v%1$s</string>
+
+    <!-- Hooldus -->
+    <string name="btn_maintenance">Hooldus</string>
+    <string name="maintenance_title">Hooldus</string>
+    <string name="maintenance_section_kind">1. Vesi või soojus</string>
+    <string name="maintenance_kind_water">Vesi</string>
+    <string name="maintenance_kind_heat">Soojus</string>
+    <string name="maintenance_section_address">2. Aadress</string>
+    <string name="hint_maintenance_address">Tänav, maja, linn</string>
+    <string name="btn_maintenance_next">Edasi</string>
+    <string name="error_maintenance_kind">Vali vesi või soojus</string>
+    <string name="error_maintenance_address">Sisesta aadress</string>
+    <string name="maintenance_form_header">Hooldus · %1$s\n%2$s</string>
+    <string name="maintenance_sent_cleared">Hooldus saadetud! Vorm on järgmise korteri jaoks tühi.</string>
     <string name="main_title">Andmete sisestamine</string>
     <string name="main_subtitle">Täida samm-sammult. Kui mõni lahter jääb tühjaks, saad hiljem juurde lisada.</string>
     <string name="selected_house_label">Valitud maja</string>

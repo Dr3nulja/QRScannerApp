@@ -39,6 +39,11 @@
             android:screenOrientation="portrait" />
 
         <activity
+            android:name=".MaintenanceActivity"
+            android:screenOrientation="portrait"
+            android:exported="false" />
+
+        <activity
             android:name=".MainActivity"
             android:screenOrientation="portrait"
             android:exported="false" />

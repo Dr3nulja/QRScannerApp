@@ -101,6 +101,12 @@ public class MainActivity extends AppCompatActivity {
 
     private int houseId;
     private String presetDeviceType, presetActionType;
+    // Hooldus: дом не из списка, адрес вписан вручную; отчёт уходит в /insert_hooldus
+    private String maintenanceKind, maintenanceAddress;
+
+    private boolean isMaintenance() {
+        return maintenanceKind != null;
+    }
 
     private ActivityResultLauncher<android.content.Intent> scanLauncher;
 
@@ -189,6 +195,9 @@ public class MainActivity extends AppCompatActivity {
         cbKitchenCeiling = findViewById(R.id.cbKitchenCeiling);
         cbBathroomFloor = findViewById(R.id.cbBathroomFloor);
         cbBathroomCeiling = findViewById(R.id.cbBathroomCeiling);
+        // Põrand и Lagi — только в одной комнате: отметка в кухне снимает её в ванной и наоборот
+        makeExclusive(cbKitchenFloor, cbBathroomFloor);
+        makeExclusive(cbKitchenCeiling, cbBathroomCeiling);
 
         spRadiatorType = findViewById(R.id.spRadiatorType);
         spRadiatorPanelType = findViewById(R.id.spRadiatorPanelType);
@@ -333,6 +342,20 @@ public class MainActivity extends AppCompatActivity {
             applyPresetTask();
         }
 
+        // Hooldus: вода = водомер, тепло = распределитель; действие выбирают как обычно
+        maintenanceKind = getIntent().getStringExtra(MaintenanceActivity.EXTRA_KIND);
+        maintenanceAddress = getIntent().getStringExtra(MaintenanceActivity.EXTRA_ADDRESS);
+        if (isMaintenance()) {
+            boolean heat = MaintenanceActivity.KIND_HEAT.equals(maintenanceKind);
+            presetDeviceType = heat ? House.DEVICE_ALLOCATOR : House.DEVICE_WATER_METER;
+            findViewById(R.id.cardDeviceType).setVisibility(View.GONE);
+            tvHouse.setText(getString(R.string.maintenance_form_header,
+                    getString(heat ? R.string.maintenance_kind_heat : R.string.maintenance_kind_water),
+                    maintenanceAddress));
+            applyPresetTask();
+            renumberSections();
+        }
+
         // Имя монтажника — мельче адреса и задачи: это справка, а не заголовок
         String installer = InstallerPrefs.getName(this);
         if (!installer.isEmpty()) {
@@ -357,16 +380,28 @@ public class MainActivity extends AppCompatActivity {
         outState.putString("client_uuid", clientUuid);
     }
 
+    private static void makeExclusive(CheckBox first, CheckBox second) {
+        first.setOnCheckedChangeListener((button, checked) -> {
+            if (checked) second.setChecked(false);
+        });
+        second.setOnCheckedChangeListener((button, checked) -> {
+            if (checked) first.setChecked(false);
+        });
+    }
+
     private static File fileOrNull(String path) {
         return path != null ? new File(path) : null;
     }
 
     private void applyPresetTask() {
-        if (presetDeviceType == null || presetActionType == null) return;
-        rgDeviceType.check(House.DEVICE_ALLOCATOR.equals(presetDeviceType)
-                ? R.id.rbAllocator : R.id.rbWaterMeter);
-        rgAction.check(House.ACTION_REPLACE.equals(presetActionType)
-                ? R.id.rbReplace : R.id.rbInstall);
+        if (presetDeviceType != null) {
+            rgDeviceType.check(House.DEVICE_ALLOCATOR.equals(presetDeviceType)
+                    ? R.id.rbAllocator : R.id.rbWaterMeter);
+        }
+        if (presetActionType != null) {
+            rgAction.check(House.ACTION_REPLACE.equals(presetActionType)
+                    ? R.id.rbReplace : R.id.rbInstall);
+        }
     }
 
     // У отопления по умолчанию «Paneel»
@@ -724,7 +759,12 @@ public class MainActivity extends AppCompatActivity {
         if (rgWaterType.getCheckedRadioButtonId() == R.id.rbHot) waterType = "2";  // soe
 
         Map<String, String> data = new LinkedHashMap<>();
-        data.put("house_id", String.valueOf(houseId));
+        if (isMaintenance()) {
+            data.put("kind", maintenanceKind);
+            data.put("address", maintenanceAddress);
+        } else {
+            data.put("house_id", String.valueOf(houseId));
+        }
         data.put("client_uuid", clientUuid);
         data.put("installer", InstallerPrefs.getName(this));
         data.put("device_type", isAllocator ? House.DEVICE_ALLOCATOR : House.DEVICE_WATER_METER);
@@ -786,7 +826,8 @@ public class MainActivity extends AppCompatActivity {
                             .append(URLEncoder.encode(entry.getValue() != null ? entry.getValue() : "", "UTF-8"));
                 }
 
-                URL url = new URL(ServerConfig.BASE_URL + "/insert_dev_data");
+                URL url = new URL(ServerConfig.BASE_URL
+                        + (isMaintenance() ? "/insert_hooldus" : "/insert_dev_data"));
                 HttpURLConnection conn = (HttpURLConnection) url.openConnection();
                 conn.setRequestMethod("POST");
                 conn.setDoOutput(true);
@@ -822,7 +863,8 @@ public class MainActivity extends AppCompatActivity {
                 if (isFinishing() || isDestroyed()) return;
                 setSending(false);
                 if (success) {
-                    Toast.makeText(this, R.string.save_success_cleared, Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, isMaintenance() ? R.string.maintenance_sent_cleared
+                            : R.string.save_success_cleared, Toast.LENGTH_LONG).show();
                     clearForm();
                     findViewById(R.id.mainScroll).scrollTo(0, 0);
                 } else if (message != null) {

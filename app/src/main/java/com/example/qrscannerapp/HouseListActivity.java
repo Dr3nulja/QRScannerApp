@@ -76,6 +76,18 @@ public class HouseListActivity extends AppCompatActivity {
             askInstallerName();
         }
 
+        TextView tvVersion = findViewById(R.id.tvVersion);
+        tvVersion.setText(getString(R.string.app_version, BuildConfig.VERSION_NAME));
+
+        // Hooldus — отдельная заявка на обслуживание, без выбора дома из списка
+        findViewById(R.id.btnMaintenance).setOnClickListener(v -> {
+            if (InstallerPrefs.getName(this).isEmpty()) {
+                askInstallerName();
+                return;
+            }
+            startActivity(new Intent(this, MaintenanceActivity.class));
+        });
+
         loadHousesFromServer();
 
         listView.setOnItemClickListener((parent, view, position, id) -> {

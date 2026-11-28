@@ -15,6 +15,10 @@
         app:cardCornerRadius="24dp"
         app:cardElevation="3dp">
 
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -49,7 +53,31 @@
                 android:textSize="17sp"
                 android:textStyle="bold" />
         </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvVersion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:layout_margin="12dp"
+                android:textColor="#CCEAF2FF"
+                android:textSize="13sp" />
+        </FrameLayout>
     </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnMaintenance"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginTop="12dp"
+        android:text="@string/btn_maintenance"
+        android:textAllCaps="false"
+        android:textSize="20sp"
+        app:backgroundTint="@color/elder_accent"
+        app:cornerRadius="20dp"
+        app:icon="@android:drawable/ic_menu_manage"
+        app:iconGravity="textStart"
+        app:iconPadding="12dp" />
 
     <FrameLayout
         android:layout_width="match_parent"
