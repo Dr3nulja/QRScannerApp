@@ -76,6 +76,10 @@ public class MainActivity extends AppCompatActivity {
     private boolean isBeforePhoto = true;
 
     private SignatureView signatureView;
+    // Подпись одна на квартиру: просим только при галочке, иначе отчёт уходит без подписи
+    private CheckBox cbAskSignature;
+    private View signatureGroup;
+    private TextView tvSignatureStatus;
     private Button btnSave;
 
     // id отчёта: повторная отправка после обрыва связи не создаёт дубль на сервере
@@ -217,6 +221,25 @@ public class MainActivity extends AppCompatActivity {
         tvAfterPlaceholder = findViewById(R.id.tvAfterPlaceholder);
 
         signatureView = findViewById(R.id.signatureView);
+        cbAskSignature = findViewById(R.id.cbAskSignature);
+        signatureGroup = findViewById(R.id.signatureGroup);
+        tvSignatureStatus = findViewById(R.id.tvSignatureStatus);
+        cbAskSignature.setOnCheckedChangeListener((button, checked) ->
+                signatureGroup.setVisibility(checked ? View.VISIBLE : View.GONE));
+        etApartment.addTextChangedListener(new android.text.TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(android.text.Editable s) {
+                updateSignatureStatus();
+            }
+        });
 
         etRadiatorRibs = findViewById(R.id.etRadiatorRibs);
         radiatorRibsGroup = findViewById(R.id.radiatorRibsGroup);
@@ -368,6 +391,36 @@ public class MainActivity extends AppCompatActivity {
 
         showPreview(imgBefore, tvBeforePlaceholder, beforeFile);
         showPreview(imgAfter, tvAfterPlaceholder, afterFile);
+        updateSignatureStatus();
+    }
+
+    @Override
+    protected void onRestoreInstanceState(Bundle savedInstanceState) {
+        super.onRestoreInstanceState(savedInstanceState);
+        // Галочка восстанавливается системой после onCreate — подтягиваем поле подписи под неё
+        signatureGroup.setVisibility(cbAskSignature.isChecked() ? View.VISIBLE : View.GONE);
+        updateSignatureStatus();
+    }
+
+    private String apartmentKey() {
+        return SignedApartments.key(houseId, isMaintenance() ? maintenanceAddress : null,
+                etApartment.getText().toString());
+    }
+
+    // Подсказка под галочкой: расписался ли уже владелец этой квартиры сегодня
+    private void updateSignatureStatus() {
+        String apartment = etApartment.getText().toString().trim();
+        String key = apartmentKey();
+        if (key == null) {
+            tvSignatureStatus.setText(R.string.signature_once_per_flat);
+            tvSignatureStatus.setTextColor(ContextCompat.getColor(this, R.color.elder_text_muted));
+        } else if (SignedApartments.isSignedToday(this, key)) {
+            tvSignatureStatus.setText(getString(R.string.signature_flat_signed, apartment));
+            tvSignatureStatus.setTextColor(ContextCompat.getColor(this, R.color.elder_success));
+        } else {
+            tvSignatureStatus.setText(getString(R.string.signature_flat_not_signed, apartment));
+            tvSignatureStatus.setTextColor(ContextCompat.getColor(this, R.color.elder_text_muted));
+        }
     }
 
     @Override
@@ -507,7 +560,6 @@ public class MainActivity extends AppCompatActivity {
         waterMeterSection.setVisibility(isWaterMeter ? View.VISIBLE : View.GONE);
         allocatorSection.setVisibility(isAllocator ? View.VISIBLE : View.GONE);
         lastReadingGroup.setVisibility(isWaterMeter && isReplace ? View.VISIBLE : View.GONE);
-        beforePhotoGroup.setVisibility(isReplace ? View.VISIBLE : View.GONE);
         renumberSections();
     }
 
@@ -685,6 +737,8 @@ public class MainActivity extends AppCompatActivity {
         showPreview(imgAfter, tvAfterPlaceholder, null);
 
         signatureView.clear();
+        cbAskSignature.setChecked(false);
+        updateSignatureStatus();
 
         // Новый отчёт — новый id
         clientUuid = UUID.randomUUID().toString();
@@ -719,12 +773,16 @@ public class MainActivity extends AppCompatActivity {
         boolean isReplace = rgAction.getCheckedRadioButtonId() == R.id.rbReplace;
         boolean isWaterMeter = rgDeviceType.getCheckedRadioButtonId() == R.id.rbWaterMeter;
         List<String> warnings = new ArrayList<>();
-        if (isReplace && beforeFile == null) warnings.add(getString(R.string.warn_photo_before));
+        // «До» — и при установке: на месте всегда что-то было (старый прибор, труба, радиатор)
+        if (beforeFile == null) warnings.add(getString(R.string.warn_photo_before));
         if (afterFile == null) warnings.add(getString(R.string.warn_photo_after));
         if (isReplace && isWaterMeter && etLastReading.getText().toString().trim().isEmpty()) {
             warnings.add(getString(R.string.warn_last_reading));
         }
-        if (!signatureView.hasSignature()) warnings.add(getString(R.string.warn_signature));
+        // Без галочки подпись не просим: она одна на квартиру и берётся у другого прибора
+        if (cbAskSignature.isChecked() && !signatureView.hasSignature()) {
+            warnings.add(getString(R.string.warn_signature));
+        }
 
         if (warnings.isEmpty()) {
             doSend();
@@ -805,9 +863,13 @@ public class MainActivity extends AppCompatActivity {
         setSending(true);
 
         final Map<String, String> data = collectFormData();
-        final File before = rgAction.getCheckedRadioButtonId() == R.id.rbReplace ? beforeFile : null;
+        final File before = beforeFile;
         final File after = afterFile;
-        final String signatureImage = PhotoUtils.toBase64Jpeg(signatureView.getSignatureBitmap());
+        // Нарисованная подпись без галочки не уходит: галочку сняли — значит, подпись не нужна
+        final boolean withSignature = cbAskSignature.isChecked() && signatureView.hasSignature();
+        final String signatureImage = withSignature
+                ? PhotoUtils.toBase64Jpeg(signatureView.getSignatureBitmap()) : "";
+        final String signedApartmentKey = withSignature ? apartmentKey() : null;
 
         new Thread(() -> {
             int responseCode = -1;
@@ -859,6 +921,10 @@ public class MainActivity extends AppCompatActivity {
             final boolean success = ok;
             final int code = responseCode;
             final String message = validationError;
+            if (ok) {
+                // Отмечаем и тогда, когда форму уже закрыли: подпись на сервере есть
+                SignedApartments.markSigned(getApplicationContext(), signedApartmentKey);
+            }
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
                 setSending(false);

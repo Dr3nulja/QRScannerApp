@@ -320,12 +320,12 @@
                     android:textSize="22sp"
                     android:textStyle="bold" />
 
+                <!-- Enne-foto ka paigaldusel: kohas on alati midagi enne (vana arvesti, toru, radiaator) -->
                 <LinearLayout
                     android:id="@+id/beforePhotoGroup"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:visibility="gone">
+                    android:orientation="vertical">
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnPhotoBefore"
@@ -1138,10 +1138,40 @@
                     android:textSize="22sp"
                     android:textStyle="bold" />
 
+                <!-- Allkiri üks kord korteri kohta: küsitakse ainult siis, kui linnuke on peal -->
+                <CheckBox
+                    android:id="@+id/cbAskSignature"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/btn_selection_gray_rounded"
+                    android:buttonTint="@color/elder_primary"
+                    android:gravity="center_vertical"
+                    android:paddingStart="18dp"
+                    android:text="@string/ask_signature"
+                    android:textColor="@color/elder_text"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/tvSignatureStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/signature_once_per_flat"
+                    android:textColor="@color/elder_text_muted"
+                    android:textSize="16sp" />
+
+                <LinearLayout
+                    android:id="@+id/signatureGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="12dp"
                     android:text="@string/label_sign_hint"
                     android:textColor="@color/elder_text_muted"
                     android:textSize="16sp" />
@@ -1187,6 +1217,7 @@
                         android:textSize="16sp"
                         app:backgroundTint="@color/elder_danger"
                         app:cornerRadius="16dp" />
+                </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

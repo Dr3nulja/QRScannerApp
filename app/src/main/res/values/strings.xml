@@ -112,6 +112,11 @@
 
     <string name="section_signature">Omaniku allkiri</string>
     <string name="label_sign_hint">Allkirjastage sõrmega</string>
+    <!-- Подпись одна на квартиру: просим её у одного прибора, сайт показывает её у всех отчётов квартиры -->
+    <string name="ask_signature">Küsi omaniku allkiri</string>
+    <string name="signature_once_per_flat">Üks allkiri kogu korterile — piisab ühe seadme juures</string>
+    <string name="signature_flat_signed">✓ Korter %1$s on täna juba allkirjastatud</string>
+    <string name="signature_flat_not_signed">Korteril %1$s pole veel allkirja — küsi see ühe seadme juures</string>
     <string name="btn_clear_signature">Kustuta allkiri</string>
     <string name="btn_large_signature">⤢ Suur allkiri</string>
     <string name="btn_signature_done">Valmis</string>
