@@ -15,6 +15,7 @@ import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
 import androidx.appcompat.app.AppCompatActivity;
+import com.google.android.material.button.MaterialButtonToggleGroup;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -76,6 +77,8 @@ public class HouseListActivity extends AppCompatActivity {
             askInstallerName();
         }
 
+        setupLanguageToggle();
+
         TextView tvVersion = findViewById(R.id.tvVersion);
         tvVersion.setText(getString(R.string.app_version, BuildConfig.VERSION_NAME));
 
@@ -116,6 +119,19 @@ public class HouseListActivity extends AppCompatActivity {
         super.onRestart();
         // Вернулись из формы — контора могла добавить или снять задачи
         loadHousesFromServer();
+    }
+
+    // EST / RUS: выбор сохраняется, все экраны сразу перерисовываются на новом языке
+    private void setupLanguageToggle() {
+        MaterialButtonToggleGroup toggle = findViewById(R.id.languageToggle);
+        toggle.check(AppLanguage.RU.equals(AppLanguage.current(this)) ? R.id.btnLangRu : R.id.btnLangEt);
+        toggle.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
+            if (!isChecked) return;
+            String language = checkedId == R.id.btnLangRu ? AppLanguage.RU : AppLanguage.ET;
+            if (!language.equals(AppLanguage.current(this))) {
+                AppLanguage.set(language);
+            }
+        });
     }
 
     private void updateInstallerLabel() {
@@ -230,7 +246,7 @@ public class HouseListActivity extends AppCompatActivity {
                     houses.clear();
                     listView.setAdapter(null);
                     tvLoading.setText(R.string.house_list_error);
-                    Toast.makeText(this, "Majade laadimine ebaõnnestus", Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, R.string.house_list_load_failed, Toast.LENGTH_LONG).show();
                 });
             }
         }).start();

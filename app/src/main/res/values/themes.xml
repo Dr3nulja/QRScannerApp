@@ -17,4 +17,19 @@
     </style>
 
     <style name="Theme.QRScannerApp" parent="Base.Theme.QRScannerApp" />
-</resources>
+
+    <!-- Кнопки EST / RUS в шапке списка домов: выбранная — белая, вторая — прозрачная с белой рамкой -->
+    <style name="LanguageToggleButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:minWidth">72dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/language_toggle_text</item>
+        <item name="backgroundTint">@color/language_toggle_bg</item>
+        <item name="strokeColor">@color/white</item>
+        <item name="strokeWidth">2dp</item>
+    </style>
+</resources>

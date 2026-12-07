@@ -1,11 +1,15 @@
 <resources>
-    <string name="app_name">QRScannerApp</string>
-    <string name="scan_prompt">Suuna kaamera koodile. Puuduta ekraani, et teravustada.</string>
+    <string name="app_name" translatable="false">QRScannerApp</string>
+    <string name="scan_prompt">Suuna kaamera QR- või DataMatrix-koodile. Puuduta ekraani, et teravustada.</string>
     <string name="scan_torch">Taskulamp</string>
     <string name="house_list_title">Vali maja</string>
     <string name="house_list_subtitle">Puuduta maja, kus täna töötad.</string>
+    <!-- Keele valik (EST / RUS) majade nimekirja päises -->
+    <string name="language_label">Keel</string>
+    <string name="language_et" translatable="false">EST</string>
+    <string name="language_ru" translatable="false">RUS</string>
     <string name="house_list_loading">Laen majade nimekirja...</string>
-    <string name="app_version">v%1$s</string>
+    <string name="app_version" translatable="false">v%1$s</string>
 
     <!-- Hooldus -->
     <string name="btn_maintenance">Hooldus</string>
@@ -24,7 +28,7 @@
     <string name="main_subtitle">Täida samm-sammult. Kui mõni lahter jääb tühjaks, saad hiljem juurde lisada.</string>
     <string name="selected_house_label">Valitud maja</string>
 
-    <string name="numbered_section">%1$d. %2$s</string>
+    <string name="numbered_section" translatable="false">%1$d. %2$s</string>
 
     <string name="section_device_type">Seadme tüüp</string>
     <string name="device_allocator">Soojusjaotur</string>
@@ -38,7 +42,7 @@
     <string name="task_water_meter_install">Veearvestite paigaldus</string>
     <string name="task_allocator_replace">Soojusjaoturite vahetus</string>
     <string name="task_allocator_install">Soojusjaoturite paigaldus</string>
-    <string name="house_with_task">%1$s\n%2$s</string>
+    <string name="house_with_task" translatable="false">%1$s\n%2$s</string>
 
     <string name="section_apartment">Korteri ja koodi andmed</string>
     <string name="hint_apartment">Korteri number</string>
@@ -60,12 +64,12 @@
     <string name="dn_type_title">Toru tüüp</string>
     <string name="water_type_title">Vee tüüp</string>
     <string name="size_title">Suurus</string>
-    <string name="dn_15">DN 15</string>
-    <string name="dn_20">DN 20</string>
+    <string name="dn_15" translatable="false">DN 15</string>
+    <string name="dn_20" translatable="false">DN 20</string>
     <string name="water_cold">Külm vesi</string>
     <string name="water_hot">Soe vesi</string>
-    <string name="size_80">80</string>
-    <string name="size_110">110</string>
+    <string name="size_80" translatable="false">80</string>
+    <string name="size_110" translatable="false">110</string>
 
     <string name="section_kitchen">Köök</string>
     <string name="section_bathroom">Vannituba</string>
@@ -87,6 +91,7 @@
     <string name="radiator_type_panel">Paneel</string>
     <string name="radiator_type_cast_iron">Malm</string>
     <string name="radiator_type_aluminium">Alumiinium</string>
+    <string name="radiator_type_iron">Raud</string>
     <string name="label_radiator_ribs">Ribide arv</string>
     <string name="hint_radiator_ribs">Sisesta ribide arv</string>
 
@@ -103,7 +108,7 @@
     <string name="hint_radiator_length_other">Sisesta pikkus</string>
     <string name="dim_other">Muu</string>
     <!-- Первый пункт выпадающих списков: ничего не выбрано, на сервер уходит пусто -->
-    <string name="not_selected">—</string>
+    <string name="not_selected" translatable="false">—</string>
 
     <string name="hint_allocator_comment">Jaoturi märkus</string>
 
@@ -139,6 +144,7 @@
     <string name="btn_ok">OK</string>
     <string name="btn_cancel">Tagasi</string>
     <string name="house_list_error">Majade laadimine ebaõnnestus. Kontrolli internetti ja puuduta siin, et uuesti proovida.</string>
+    <string name="house_list_load_failed">Majade laadimine ebaõnnestus</string>
     <string name="house_list_empty">Ülesandeid pole. Puuduta, et värskendada.</string>
 
     <string name="sending">Saadan…</string>
@@ -159,25 +165,25 @@
     <string name="server_error_code">Serveri viga (%1$d). Andmed jäid vormi alles, proovi uuesti.</string>
     <string name="send_error_kept">Saatmine ebaõnnestus. Kontrolli internetti — andmed jäid vormi alles.</string>
 
-    <string-array name="radiator_type_options">
+    <string-array translatable="false" name="radiator_type_options">
         <item>@string/not_selected</item>
         <item>@string/radiator_type_panel</item>
         <item>@string/radiator_type_aluminium</item>
         <item>@string/radiator_type_cast_iron</item>
-        <item>Raud</item>
-        <item>Muu</item>
+        <item>@string/radiator_type_iron</item>
+        <item>@string/dim_other</item>
     </string-array>
 
-    <string-array name="radiator_panel_type_options">
+    <string-array translatable="false" name="radiator_panel_type_options">
         <item>@string/not_selected</item>
         <item>11</item>
         <item>21</item>
         <item>22</item>
         <item>23</item>
-        <item>Muu</item>
+        <item>@string/dim_other</item>
     </string-array>
 
-    <string-array name="radiator_height_options">
+    <string-array translatable="false" name="radiator_height_options">
         <item>@string/not_selected</item>
         <item>300</item>
         <item>450</item>
@@ -185,10 +191,10 @@
         <item>550</item>
         <item>600</item>
         <item>900</item>
-        <item>Muu</item>
+        <item>@string/dim_other</item>
     </string-array>
 
-    <string-array name="radiator_length_options">
+    <string-array translatable="false" name="radiator_length_options">
         <item>@string/not_selected</item>
         <item>500</item>
         <item>600</item>
@@ -198,16 +204,16 @@
         <item>1200</item>
         <item>1400</item>
         <item>1600</item>
-        <item>Muu</item>
+        <item>@string/dim_other</item>
     </string-array>
 
     <!-- PLACEHOLDER väärtused - vahetatakse hiljem päris mõõtude vastu -->
-    <string-array name="radiator_dim_presets">
+    <string-array translatable="false" name="radiator_dim_presets">
         <item>@string/not_selected</item>
         <item>300 mm</item>
         <item>500 mm</item>
         <item>600 mm</item>
-        <item>Muu</item>
+        <item>@string/dim_other</item>
     </string-array>
     <string name="clear_confirm_title">Tühjendada vorm?</string>
     <string name="clear_confirm_message">Kõik sisestatud andmed, pildid ja allkiri kustutatakse.</string>

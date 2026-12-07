@@ -135,9 +135,10 @@ public class ScanActivity extends AppCompatActivity {
 
     private void startAnalysis(float maxZoomRatio) {
         BarcodeScannerOptions.Builder options = new BarcodeScannerOptions.Builder()
+                // Только 2D-коды: на счётчиках рядом с QR/DataMatrix есть обычный штрихкод,
+                // и раньше сканер часто ловил его вместо нужного кода
                 .setBarcodeFormats(Barcode.FORMAT_QR_CODE, Barcode.FORMAT_DATA_MATRIX,
-                        Barcode.FORMAT_CODE_128, Barcode.FORMAT_CODE_39,
-                        Barcode.FORMAT_EAN_13, Barcode.FORMAT_EAN_8, Barcode.FORMAT_ITF);
+                        Barcode.FORMAT_AZTEC);
         if (maxZoomRatio > 1f) {
             // ML Kit сам приближает камеру, если код слишком мелкий в кадре
             options.setZoomSuggestionOptions(new ZoomSuggestionOptions.Builder(zoomRatio -> {
@@ -155,6 +156,7 @@ public class ScanActivity extends AppCompatActivity {
                     List<Barcode> barcodes = result.getValue(scanner);
                     if (found || barcodes == null) return;
                     for (Barcode barcode : barcodes) {
+                        if (!is2dFormat(barcode.getFormat())) continue;
                         String value = barcode.getRawValue();
                         if (value != null && !value.isEmpty()) {
                             onFound(value);
@@ -162,6 +164,13 @@ public class ScanActivity extends AppCompatActivity {
                         }
                     }
                 }));
+    }
+
+    // Подстраховка: ML Kit уже фильтрует по формату, но линейный код не должен пройти ни при каких условиях
+    static boolean is2dFormat(int format) {
+        return format == Barcode.FORMAT_QR_CODE
+                || format == Barcode.FORMAT_DATA_MATRIX
+                || format == Barcode.FORMAT_AZTEC;
     }
 
     private void onFound(String value) {

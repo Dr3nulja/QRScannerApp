@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Русский интерфейс. На сервер значения всё равно уходят по-эстонски (см. ServerValues). -->
+<resources>
+    <string name="scan_prompt">Наведите камеру на QR- или DataMatrix-код. Коснитесь экрана для фокусировки.</string>
+    <string name="scan_torch">Фонарик</string>
+    <string name="house_list_title">Выберите дом</string>
+    <string name="house_list_subtitle">Нажмите на дом, где работаете сегодня.</string>
+    <string name="language_label">Язык</string>
+    <string name="house_list_loading">Загружаю список домов...</string>
+
+    <!-- Обслуживание -->
+    <string name="btn_maintenance">Обслуживание</string>
+    <string name="maintenance_title">Обслуживание</string>
+    <string name="maintenance_section_kind">1. Вода или отопление</string>
+    <string name="maintenance_kind_water">Вода</string>
+    <string name="maintenance_kind_heat">Отопление</string>
+    <string name="maintenance_section_address">2. Адрес</string>
+    <string name="hint_maintenance_address">Улица, дом, город</string>
+    <string name="btn_maintenance_next">Далее</string>
+    <string name="error_maintenance_kind">Выберите воду или отопление</string>
+    <string name="error_maintenance_address">Введите адрес</string>
+    <string name="maintenance_form_header">Обслуживание · %1$s\n%2$s</string>
+    <string name="maintenance_sent_cleared">Обслуживание отправлено! Форма очищена для следующей квартиры.</string>
+    <string name="main_title">Ввод данных</string>
+    <string name="main_subtitle">Заполняйте по шагам. Если какое-то поле останется пустым, его можно дополнить позже.</string>
+    <string name="selected_house_label">Выбранный дом</string>
+
+    <string name="section_device_type">Тип прибора</string>
+    <string name="device_allocator">Распределитель тепла</string>
+    <string name="device_water_meter">Водомер</string>
+
+    <string name="section_action">Работа</string>
+    <string name="action_install">Установка</string>
+    <string name="action_replace">Замена</string>
+
+    <string name="task_water_meter_replace">Замена водомеров</string>
+    <string name="task_water_meter_install">Установка водомеров</string>
+    <string name="task_allocator_replace">Замена распределителей тепла</string>
+    <string name="task_allocator_install">Установка распределителей тепла</string>
+
+    <string name="section_apartment">Квартира и код</string>
+    <string name="hint_apartment">Номер квартиры</string>
+    <string name="hint_qr">ID QR-кода</string>
+    <string name="hint_qr_manual">Введите номер QR-кода вручную</string>
+    <string name="btn_scan">Сканировать QR</string>
+
+    <string name="hint_last_reading">Последнее показание перед заменой</string>
+
+    <string name="section_photos">Фото</string>
+    <string name="hint_before">Фото до работ</string>
+    <string name="hint_after">Фото после работ</string>
+    <string name="btn_photo_before">Фото «до»</string>
+    <string name="btn_photo_after">Фото «после»</string>
+    <string name="hint_photo_before_comment">Заметка к фото «до»</string>
+    <string name="hint_photo_after_comment">Заметка к фото «после»</string>
+
+    <string name="section_options">Параметры</string>
+    <string name="dn_type_title">Тип трубы</string>
+    <string name="water_type_title">Тип воды</string>
+    <string name="size_title">Размер</string>
+    <string name="water_cold">Холодная вода</string>
+    <string name="water_hot">Горячая вода</string>
+
+    <string name="section_kitchen">Кухня</string>
+    <string name="section_bathroom">Ванная</string>
+    <string name="room_floor">Пол</string>
+    <string name="room_ceiling">Потолок</string>
+    <string name="hint_kitchen_comment">Заметка по кухне</string>
+    <string name="hint_bathroom_comment">Заметка по ванной</string>
+
+    <string name="section_allocator_location">Где в квартире распределитель</string>
+    <string name="location_kitchen">Кухня</string>
+    <string name="location_room_1">Комната 1</string>
+    <string name="location_room_2">Комната 2</string>
+    <string name="location_room_3">Комната 3</string>
+    <string name="location_room_4">Комната 4</string>
+    <string name="hint_location_comment">Уточните место</string>
+
+    <string name="section_radiator_type">Тип радиатора</string>
+    <string name="hint_radiator_type_other">Введите тип радиатора</string>
+    <string name="radiator_type_panel">Панельный</string>
+    <string name="radiator_type_cast_iron">Чугунный</string>
+    <string name="radiator_type_aluminium">Алюминиевый</string>
+    <string name="radiator_type_iron">Стальной</string>
+    <string name="label_radiator_ribs">Количество рёбер</string>
+    <string name="hint_radiator_ribs">Введите количество рёбер</string>
+
+    <string name="section_radiator_size">Размеры радиатора</string>
+    <string name="label_radiator_panel_type">Тип</string>
+    <string name="hint_radiator_panel_type_other">Введите тип</string>
+    <string name="label_radiator_width">Ширина</string>
+    <string name="label_radiator_depth">Глубина</string>
+    <string name="label_radiator_height">Высота</string>
+    <string name="hint_radiator_height_other">Введите высоту</string>
+    <string name="label_radiator_length">Длина</string>
+    <string name="hint_radiator_width_other">Введите ширину</string>
+    <string name="hint_radiator_depth_other">Введите глубину</string>
+    <string name="hint_radiator_length_other">Введите длину</string>
+    <string name="dim_other">Другое</string>
+
+    <string name="hint_allocator_comment">Заметка по распределителю</string>
+
+    <string name="toggle_field_comment">Добавить комментарий</string>
+    <string name="hint_field_comment">Комментарий</string>
+
+    <string name="section_signature">Подпись владельца</string>
+    <string name="label_sign_hint">Распишитесь пальцем</string>
+    <string name="ask_signature">Попросить подпись владельца</string>
+    <string name="signature_once_per_flat">Одна подпись на всю квартиру — достаточно у одного прибора</string>
+    <string name="signature_flat_signed">✓ Квартира %1$s сегодня уже подписана</string>
+    <string name="signature_flat_not_signed">У квартиры %1$s ещё нет подписи — попросите её у одного прибора</string>
+    <string name="btn_clear_signature">Стереть подпись</string>
+    <string name="btn_large_signature">⤢ Большая подпись</string>
+    <string name="btn_signature_done">Готово</string>
+    <string name="btn_signature_cancel">Отмена</string>
+
+    <string name="empty_photo_preview">Здесь появится фото</string>
+    <string name="btn_save">Сохранить данные</string>
+    <string name="btn_clear">Очистить форму</string>
+    <string name="btn_back">Назад к списку домов</string>
+    <string name="save_success">Данные отправлены!</string>
+    <string name="server_error">Ошибка сервера</string>
+    <string name="send_error">Ошибка отправки</string>
+
+    <string name="installer_label">Монтажник: %1$s</string>
+    <string name="installer_change">Монтажник: %1$s · изменить</string>
+    <string name="installer_dialog_title">Ваше имя</string>
+    <string name="installer_dialog_message">Имя добавляется к каждому отчёту, чтобы офис знал, кто устанавливал.</string>
+    <string name="installer_hint">Имя и фамилия</string>
+    <string name="installer_required">Введите своё имя</string>
+    <string name="btn_ok">OK</string>
+    <string name="btn_cancel">Назад</string>
+    <string name="house_list_error">Не удалось загрузить дома. Проверьте интернет и нажмите здесь, чтобы попробовать снова.</string>
+    <string name="house_list_load_failed">Не удалось загрузить дома</string>
+    <string name="house_list_empty">Заданий нет. Нажмите, чтобы обновить.</string>
+
+    <string name="sending">Отправляю…</string>
+    <string name="error_device_type">Выберите тип прибора</string>
+    <string name="error_action">Выберите работу</string>
+    <string name="error_apartment">Введите номер квартиры</string>
+    <string name="error_qr">Отсканируйте или введите QR-код</string>
+    <string name="warn_title">Всё равно отправить?</string>
+    <string name="warn_photo_before">Нет фото до работ</string>
+    <string name="warn_photo_after">Нет фото после работ</string>
+    <string name="warn_signature">Нет подписи владельца</string>
+    <string name="warn_last_reading">Нет последнего показания</string>
+    <string name="btn_send_anyway">Отправить</string>
+    <string name="camera_permission_needed">Разрешите приложению использовать камеру, чтобы фотографировать</string>
+    <string name="camera_error">Не удалось открыть камеру</string>
+    <string name="photo_error">Не удалось сохранить фото, попробуйте ещё раз</string>
+    <string name="save_success_cleared">Данные отправлены! Форма очищена для следующей квартиры.</string>
+    <string name="server_error_code">Ошибка сервера (%1$d). Данные остались в форме, попробуйте ещё раз.</string>
+    <string name="send_error_kept">Не удалось отправить. Проверьте интернет — данные остались в форме.</string>
+
+    <string name="clear_confirm_title">Очистить форму?</string>
+    <string name="clear_confirm_message">Все введённые данные, фото и подпись будут удалены.</string>
+    <string name="btn_clear_confirm">Очистить</string>
+    <string name="leave_confirm_title">Выйти из формы?</string>
+    <string name="leave_confirm_message">Форма не заполнена и не отправлена. Если выйти, введённые данные, фото и подпись пропадут.</string>
+    <string name="btn_leave">Выйти</string>
+    <string name="btn_stay">Остаться</string>
+</resources>

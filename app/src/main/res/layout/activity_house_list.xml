@@ -52,6 +52,41 @@
                 android:textColor="@color/white"
                 android:textSize="17sp"
                 android:textStyle="bold" />
+
+            <!-- Язык интерфейса: EST / RUS -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="12dp"
+                    android:text="@string/language_label"
+                    android:textColor="#EAF2FF"
+                    android:textSize="16sp" />
+
+                <com.google.android.material.button.MaterialButtonToggleGroup
+                    android:id="@+id/languageToggle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnLangEt"
+                        style="@style/LanguageToggleButton"
+                        android:text="@string/language_et" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnLangRu"
+                        style="@style/LanguageToggleButton"
+                        android:text="@string/language_ru" />
+                </com.google.android.material.button.MaterialButtonToggleGroup>
+            </LinearLayout>
         </LinearLayout>
 
             <TextView
@@ -104,4 +139,4 @@
             android:textColor="@color/elder_text_muted"
             android:textSize="18sp" />
     </FrameLayout>
-</LinearLayout>
+</LinearLayout>

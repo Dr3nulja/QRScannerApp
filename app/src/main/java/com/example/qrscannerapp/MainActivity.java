@@ -50,8 +50,6 @@ import java.util.UUID;
 
 public class MainActivity extends AppCompatActivity {
 
-    private static final String OTHER_OPTION = "Muu";
-
     private EditText etApartment, etQrId, etLastReading;
     private EditText etKitchenComment, etBathroomComment;
     private EditText etAllocatorLocationComment, etAllocatorComment;
@@ -251,7 +249,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 Object selected = parent.getItemAtPosition(position);
-                boolean isOther = selected != null && OTHER_OPTION.equals(selected.toString());
+                boolean isOther = selected != null && getString(R.string.dim_other).equals(selected.toString());
                 etRadiatorTypeOther.setVisibility(isOther ? View.VISIBLE : View.GONE);
                 updateRadiatorTypeFields();
             }
@@ -493,7 +491,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 Object selected = parent.getItemAtPosition(position);
-                boolean isOther = selected != null && OTHER_OPTION.equals(selected.toString());
+                boolean isOther = selected != null && getString(R.string.dim_other).equals(selected.toString());
                 otherField.setVisibility(isOther ? View.VISIBLE : View.GONE);
             }
 
@@ -979,7 +977,7 @@ public class MainActivity extends AppCompatActivity {
         int id = group.getCheckedRadioButtonId();
         if (id == -1) return "";
         RadioButton rb = findViewById(id);
-        return rb.getText().toString();
+        return AppLanguage.toServerValue(this, rb.getText().toString());
     }
 
     private String getSpinnerValue(Spinner spinner, EditText otherField) {
@@ -988,9 +986,9 @@ public class MainActivity extends AppCompatActivity {
         if (getString(R.string.not_selected).equals(value)) {
             return "";
         }
-        if (OTHER_OPTION.equals(value)) {
+        if (getString(R.string.dim_other).equals(value)) {
             return otherField.getText().toString();
         }
-        return value;
+        return AppLanguage.toServerValue(this, value);
     }
 }
