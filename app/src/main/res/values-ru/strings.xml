@@ -118,7 +118,7 @@
     <string name="btn_signature_cancel">Отмена</string>
 
     <string name="empty_photo_preview">Здесь появится фото</string>
-    <string name="btn_save">Сохранить данные</string>
+    <string name="btn_save">Отправить</string>
     <string name="btn_clear">Очистить форму</string>
     <string name="btn_back">Назад к списку домов</string>
     <string name="save_success">Данные отправлены!</string>

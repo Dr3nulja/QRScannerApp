@@ -310,13 +310,29 @@
             android:id="@+id/btnHooldusSave"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
             android:minHeight="64dp"
             android:text="@string/btn_save"
             android:textAllCaps="false"
             android:textSize="20sp"
             app:backgroundTint="@color/elder_success"
             app:cornerRadius="22dp"
-            app:icon="@android:drawable/ic_menu_save"
+            app:icon="@android:drawable/ic_menu_send"
+            app:iconGravity="textStart" />
+
+        <!-- Как в обычной форме: красная, с вопросом перед очисткой -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHooldusClear"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:minHeight="64dp"
+            android:text="@string/btn_clear"
+            android:textAllCaps="false"
+            android:textSize="20sp"
+            app:backgroundTint="@color/elder_danger"
+            app:cornerRadius="22dp"
+            app:icon="@android:drawable/ic_menu_close_clear_cancel"
             app:iconGravity="textStart" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

@@ -1354,7 +1354,7 @@
             android:textSize="20sp"
             app:backgroundTint="@color/elder_success"
             app:cornerRadius="20dp"
-            app:icon="@android:drawable/ic_menu_save"
+            app:icon="@android:drawable/ic_menu_send"
             app:iconGravity="textStart"
             app:iconPadding="12dp" />
 

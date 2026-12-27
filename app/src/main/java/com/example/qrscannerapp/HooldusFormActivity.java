@@ -174,6 +174,20 @@ public class HooldusFormActivity extends BaseActivity {
                 largeSignatureLauncher.launch(SignatureActivity.intent(
                         this, signatureView.getSignatureBitmap(), statementText())));
         btnSave.setOnClickListener(v -> save());
+        // Как в обычной форме: случайное нажатие не стирает фото и подпись без вопроса
+        findViewById(R.id.btnHooldusClear).setOnClickListener(v -> {
+            if (sending) return;
+            if (!hasUnsavedData()) {
+                clearForm();
+                return;
+            }
+            new AlertDialog.Builder(this)
+                    .setTitle(R.string.clear_confirm_title)
+                    .setMessage(R.string.clear_confirm_message)
+                    .setPositiveButton(R.string.btn_clear_confirm, (dialog, which) -> clearForm())
+                    .setNegativeButton(R.string.btn_cancel, null)
+                    .show();
+        });
 
         showPreview();
     }

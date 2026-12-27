@@ -131,7 +131,7 @@
     <string name="btn_signature_cancel">Tühista</string>
 
     <string name="empty_photo_preview">Siia ilmub foto eelvaade</string>
-    <string name="btn_save">Salvesta andmed</string>
+    <string name="btn_save">Saada</string>
     <string name="btn_clear">Tühjenda vorm</string>
     <string name="btn_back">Tagasi majade nimekirja</string>
     <string name="save_success">Andmed saadetud!</string>

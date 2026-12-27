@@ -324,7 +324,7 @@ public class MainActivity extends BaseActivity {
         btnSave.setOnClickListener(v -> sendPost());
 
         Button btnClear = findViewById(R.id.btnClear);
-        // Красная кнопка прямо под «Salvesta» — без вопроса стирала фото и подпись от случайного нажатия
+        // Красная кнопка прямо под «Saada» — без вопроса стирала фото и подпись от случайного нажатия
         btnClear.setOnClickListener(v -> {
             if (!hasUnsavedData()) {
                 clearForm();
