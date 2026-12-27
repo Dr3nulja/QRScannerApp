@@ -150,7 +150,7 @@
     <string name="photo_error">Не удалось сохранить фото, попробуйте ещё раз</string>
     <string name="save_success_cleared">Данные отправлены! Форма очищена для следующей квартиры.</string>
     <string name="server_error_code">Ошибка сервера (%1$d). Данные остались в форме, попробуйте ещё раз.</string>
-    <string name="send_error_kept">Не удалось отправить. Проверьте интернет — данные остались в форме.</string>
+    <string name="send_error_kept">Не удалось ни отправить, ни сохранить в телефоне — данные остались в форме.</string>
 
     <string name="clear_confirm_title">Очистить форму?</string>
     <string name="clear_confirm_message">Все введённые данные, фото и подпись будут удалены.</string>
@@ -159,4 +159,26 @@
     <string name="leave_confirm_message">Форма не заполнена и не отправлена. Если выйти, введённые данные, фото и подпись пропадут.</string>
     <string name="btn_leave">Выйти</string>
     <string name="btn_stay">Остаться</string>
+
+    <!-- Настройки: размер шрифта -->
+    <string name="font_size_label">Размер шрифта</string>
+    <string name="settings_title">Настройки</string>
+    <string name="font_size_sample_label">Пример</string>
+    <string name="font_size_sample">Paekaare tn 46, квартира 12. Установка водомера.</string>
+
+    <!-- Неотправленные отчёты: без интернета сохраняются в телефоне и уходят сами -->
+    <string name="house_list_offline">Нет интернета — показан последний загруженный список домов</string>
+    <string name="outbox_summary">%1$s, кв. %2$s · %3$s</string>
+    <string name="saved_offline_cleared">Нет связи: отчёт сохранён в телефоне и уйдёт сам</string>
+    <string name="outbox_waiting">В телефоне ждут отправки: %1$d — уйдут сами, когда появится интернет</string>
+    <string name="outbox_rejected">Сервер не принял: %1$d — нажмите</string>
+    <string name="outbox_dialog_title">Неотправленные отчёты</string>
+    <string name="outbox_dialog_message">Эти отчёты сохранены в телефоне. Они отправятся сами, когда появится интернет, даже если приложение закрыто.</string>
+    <string name="outbox_item_rejected">Сервер отказал: %1$s</string>
+    <string name="outbox_send_now">Отправить сейчас</string>
+    <string name="outbox_sending">Отправляю в фоне…</string>
+    <string name="outbox_no_network">Нет интернета. Отчёты уйдут, когда появится связь.</string>
+    <string name="outbox_delete_rejected">Удалить отклонённые</string>
+    <string name="outbox_delete_confirm">Удалить отчёты, которые сервер не принял? Восстановить их будет нельзя.</string>
+    <string name="btn_delete">Удалить</string>
 </resources>

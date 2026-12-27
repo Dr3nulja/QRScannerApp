@@ -7,7 +7,6 @@ import android.graphics.BitmapFactory;
 import android.os.Bundle;
 import android.widget.Button;
 
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -20,7 +19,7 @@ import java.io.IOException;
  * Подпись на весь экран (горизонтально). Картинка передаётся через файл в кэше:
  * в Intent большая Bitmap не влезает.
  */
-public class SignatureActivity extends AppCompatActivity {
+public class SignatureActivity extends BaseActivity {
 
     private static final String INPUT_FILE = "signature_input.png";
     private static final String RESULT_FILE = "signature_large.png";

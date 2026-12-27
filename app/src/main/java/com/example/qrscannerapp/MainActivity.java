@@ -21,34 +21,24 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.work.ExistingWorkPolicy;
 
 
-import org.json.JSONObject;
 
-import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends BaseActivity {
 
     private EditText etApartment, etQrId, etLastReading;
     private EditText etKitchenComment, etBathroomComment;
@@ -102,6 +92,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private int houseId;
+    private String houseAddress;
     private String presetDeviceType, presetActionType;
     // Hooldus: дом не из списка, адрес вписан вручную; отчёт уходит в /insert_hooldus
     private String maintenanceKind, maintenanceAddress;
@@ -345,7 +336,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         houseId = getIntent().getIntExtra("HOUSE_ID", -1);
-        String houseAddress = getIntent().getStringExtra("HOUSE_ADDRESS");
+        houseAddress = getIntent().getStringExtra("HOUSE_ADDRESS");
 
         if (houseAddress != null) {
             tvHouse.setText(houseAddress);
@@ -508,22 +499,25 @@ public class MainActivity extends AppCompatActivity {
 
         CheckBox toggle = new CheckBox(this);
         LinearLayout.LayoutParams toggleParams = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(48));
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         toggleParams.topMargin = dp(8);
         toggle.setLayoutParams(toggleParams);
+        // Высота по тексту, не меньше 48dp: при крупном шрифте строка не обрезается
+        toggle.setMinHeight(dp(48));
         toggle.setBackgroundResource(R.drawable.btn_selection_gray_rounded);
         toggle.setButtonTintList(ContextCompat.getColorStateList(this, R.color.elder_primary));
         toggle.setGravity(Gravity.CENTER_VERTICAL);
-        toggle.setPaddingRelative(dp(18), 0, 0, 0);
+        toggle.setPaddingRelative(dp(18), dp(6), 0, dp(6));
         toggle.setText(R.string.toggle_field_comment);
         toggle.setTextColor(ContextCompat.getColor(this, R.color.elder_text_muted));
         toggle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
 
         EditText input = new EditText(this);
         LinearLayout.LayoutParams inputParams = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(80));
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         inputParams.topMargin = dp(8);
         input.setLayoutParams(inputParams);
+        input.setMinHeight(dp(80));
         input.setBackgroundResource(android.R.drawable.edit_text);
         input.setGravity(Gravity.TOP);
         input.setHint(R.string.hint_field_comment);
@@ -865,77 +859,49 @@ public class MainActivity extends AppCompatActivity {
         final File after = afterFile;
         // Нарисованная подпись без галочки не уходит: галочку сняли — значит, подпись не нужна
         final boolean withSignature = cbAskSignature.isChecked() && signatureView.hasSignature();
-        final String signatureImage = withSignature
-                ? PhotoUtils.toBase64Jpeg(signatureView.getSignatureBitmap()) : "";
+        data.put("signature", withSignature
+                ? PhotoUtils.toBase64Jpeg(signatureView.getSignatureBitmap()) : "");
         final String signedApartmentKey = withSignature ? apartmentKey() : null;
+        final String endpoint = isMaintenance() ? "/insert_hooldus" : "/insert_dev_data";
+        final String summary = getString(R.string.outbox_summary,
+                isMaintenance() ? maintenanceAddress : (houseAddress != null ? houseAddress : ""),
+                data.get("apartment"), data.get("qr_id"));
+        final android.content.Context app = getApplicationContext();
 
         new Thread(() -> {
-            int responseCode = -1;
-            String validationError = null;
-            boolean ok = false;
+            // Без сети не ждём таймаута — сразу в очередь
+            Outbox.Result result = Outbox.isOnline(app)
+                    ? Outbox.upload(endpoint, data, before, after)
+                    : Outbox.NOT_SENT;
 
-            try {
-                data.put("photo_before", PhotoUtils.toBase64Jpeg(PhotoUtils.load(before, PhotoUtils.UPLOAD_MAX_SIDE)));
-                data.put("photo_after", PhotoUtils.toBase64Jpeg(PhotoUtils.load(after, PhotoUtils.UPLOAD_MAX_SIDE)));
-                data.put("signature", signatureImage);
-
-                StringBuilder body = new StringBuilder();
-                for (Map.Entry<String, String> entry : data.entrySet()) {
-                    if (body.length() > 0) body.append('&');
-                    body.append(entry.getKey()).append('=')
-                            .append(URLEncoder.encode(entry.getValue() != null ? entry.getValue() : "", "UTF-8"));
-                }
-
-                URL url = new URL(ServerConfig.BASE_URL
-                        + (isMaintenance() ? "/insert_hooldus" : "/insert_dev_data"));
-                HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-                conn.setRequestMethod("POST");
-                conn.setDoOutput(true);
-                conn.setConnectTimeout(20000);
-                // Два фото и подпись по мобильной сети — даём время
-                conn.setReadTimeout(60000);
-                conn.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
-                conn.setRequestProperty("Accept", "application/json");
-
-                try (OutputStream os = conn.getOutputStream()) {
-                    os.write(body.toString().getBytes(StandardCharsets.UTF_8));
-                }
-
-                responseCode = conn.getResponseCode();
-                String response = readAll(responseCode < 400 ? conn.getInputStream() : conn.getErrorStream());
-                conn.disconnect();
-                Log.d("POST", "Response " + responseCode + ": "
-                        + (response.length() > 300 ? response.substring(0, 300) : response));
-
-                if (responseCode == 200) {
-                    ok = "ok".equals(new JSONObject(response).optString("status"));
-                } else if (responseCode == 422) {
-                    validationError = firstValidationError(response);
-                }
-            } catch (Exception e) {
-                Log.e("POST_ERROR", "Send error", e);
+            // Не ушло из-за связи или сервера — храним в телефоне, уйдёт само
+            boolean queued = false;
+            if (!result.ok && !result.rejected()) {
+                queued = Outbox.save(app, endpoint, data, before, after, signedApartmentKey, summary);
+                if (queued) Outbox.schedule(app, ExistingWorkPolicy.APPEND_OR_REPLACE);
             }
-
-            final boolean success = ok;
-            final int code = responseCode;
-            final String message = validationError;
-            if (ok) {
+            if (result.ok) {
                 // Отмечаем и тогда, когда форму уже закрыли: подпись на сервере есть
-                SignedApartments.markSigned(getApplicationContext(), signedApartmentKey);
+                SignedApartments.markSigned(app, signedApartmentKey);
             }
+
+            final boolean savedOnPhone = queued;
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
                 setSending(false);
-                if (success) {
-                    Toast.makeText(this, isMaintenance() ? R.string.maintenance_sent_cleared
-                            : R.string.save_success_cleared, Toast.LENGTH_LONG).show();
+                if (result.ok || savedOnPhone) {
+                    int message = savedOnPhone ? R.string.saved_offline_cleared
+                            : isMaintenance() ? R.string.maintenance_sent_cleared
+                            : R.string.save_success_cleared;
+                    Toast.makeText(this, message, Toast.LENGTH_LONG).show();
                     clearForm();
                     findViewById(R.id.mainScroll).scrollTo(0, 0);
-                } else if (message != null) {
-                    Toast.makeText(this, message, Toast.LENGTH_LONG).show();
-                } else if (code > 0) {
-                    Toast.makeText(this, getString(R.string.server_error_code, code), Toast.LENGTH_LONG).show();
+                } else if (result.validationError != null) {
+                    Toast.makeText(this, result.validationError, Toast.LENGTH_LONG).show();
+                } else if (result.code > 0) {
+                    Toast.makeText(this, getString(R.string.server_error_code, result.code), Toast.LENGTH_LONG).show();
                 } else {
+                    // Не удалось даже сохранить в телефон (нет места)
                     Toast.makeText(this, R.string.send_error_kept, Toast.LENGTH_LONG).show();
                 }
             });
@@ -946,31 +912,6 @@ public class MainActivity extends AppCompatActivity {
         sending = value;
         btnSave.setEnabled(!value);
         btnSave.setText(value ? R.string.sending : R.string.btn_save);
-    }
-
-    private static String readAll(InputStream stream) throws IOException {
-        if (stream == null) return "";
-        StringBuilder result = new StringBuilder();
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                result.append(line);
-            }
-        }
-        return result.toString();
-    }
-
-    // {"status":"error","errors":{"apartment":["..."]}} -> первый текст ошибки
-    private static String firstValidationError(String response) {
-        try {
-            JSONObject errors = new JSONObject(response).optJSONObject("errors");
-            if (errors == null) return null;
-            Iterator<String> keys = errors.keys();
-            if (!keys.hasNext()) return null;
-            return errors.getJSONArray(keys.next()).optString(0, null);
-        } catch (Exception e) {
-            return null;
-        }
     }
 
     private String getSelectedText(RadioGroup group) {

@@ -14,8 +14,8 @@ import android.widget.Toast;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
-import androidx.appcompat.app.AppCompatActivity;
-import com.google.android.material.button.MaterialButtonToggleGroup;
+import androidx.work.ExistingWorkPolicy;
+import androidx.work.WorkManager;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -24,23 +24,32 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.OutputStream;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.List;
 
 import androidx.appcompat.app.AlertDialog;
 
-public class HouseListActivity extends AppCompatActivity {
+public class HouseListActivity extends BaseActivity {
 
     ListView listView;
     TextView tvLoading;
     TextView tvInstaller;
+    TextView tvOutbox;
     private boolean loading = false;
     ArrayList<House> houses = new ArrayList<>();
 
     private static final String TAG = "HouseListActivity";
+    // Последний загруженный список домов — для работы без связи
+    private static final String HOUSE_CACHE = "houses.json";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -77,7 +86,17 @@ public class HouseListActivity extends AppCompatActivity {
             askInstallerName();
         }
 
-        setupLanguageToggle();
+        // Шестерёнка: язык и размер шрифта
+        findViewById(R.id.btnSettings).setOnClickListener(v ->
+                startActivity(new Intent(this, SettingsActivity.class)));
+
+        // Отчёты, сохранённые без связи: счётчик обновляется, когда фоновая отправка что-то сделала
+        tvOutbox = findViewById(R.id.tvOutbox);
+        tvOutbox.setOnClickListener(v -> showOutboxDialog());
+        WorkManager.getInstance(this).getWorkInfosForUniqueWorkLiveData(Outbox.WORK_NAME)
+                .observe(this, infos -> updateOutboxLabel());
+        // На случай, если отправку отменила система: очередь не пустая — запускаем снова
+        Outbox.schedule(this, ExistingWorkPolicy.KEEP);
 
         TextView tvVersion = findViewById(R.id.tvVersion);
         tvVersion.setText(getString(R.string.app_version, BuildConfig.VERSION_NAME));
@@ -115,23 +134,74 @@ public class HouseListActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        updateOutboxLabel();
+    }
+
+    @Override
     protected void onRestart() {
         super.onRestart();
         // Вернулись из формы — контора могла добавить или снять задачи
         loadHousesFromServer();
     }
 
-    // EST / RUS: выбор сохраняется, все экраны сразу перерисовываются на новом языке
-    private void setupLanguageToggle() {
-        MaterialButtonToggleGroup toggle = findViewById(R.id.languageToggle);
-        toggle.check(AppLanguage.RU.equals(AppLanguage.current(this)) ? R.id.btnLangRu : R.id.btnLangEt);
-        toggle.addOnButtonCheckedListener((group, checkedId, isChecked) -> {
-            if (!isChecked) return;
-            String language = checkedId == R.id.btnLangRu ? AppLanguage.RU : AppLanguage.ET;
-            if (!language.equals(AppLanguage.current(this))) {
-                AppLanguage.set(language);
+    private void updateOutboxLabel() {
+        List<Outbox.Item> items = Outbox.items(this);
+        int rejected = 0;
+        for (Outbox.Item item : items) {
+            if (item.rejectedReason != null) rejected++;
+        }
+        int waiting = items.size() - rejected;
+        if (items.isEmpty()) {
+            tvOutbox.setVisibility(View.GONE);
+            return;
+        }
+        StringBuilder text = new StringBuilder();
+        if (waiting > 0) text.append(getString(R.string.outbox_waiting, waiting));
+        if (rejected > 0) {
+            if (text.length() > 0) text.append('\n');
+            text.append(getString(R.string.outbox_rejected, rejected));
+        }
+        tvOutbox.setText(text);
+        tvOutbox.setVisibility(View.VISIBLE);
+    }
+
+    private void showOutboxDialog() {
+        List<Outbox.Item> items = Outbox.items(this);
+        if (items.isEmpty()) {
+            updateOutboxLabel();
+            return;
+        }
+        StringBuilder message = new StringBuilder(getString(R.string.outbox_dialog_message));
+        boolean hasRejected = false;
+        for (Outbox.Item item : items) {
+            message.append("\n\n• ").append(item.summary);
+            if (item.rejectedReason != null) {
+                hasRejected = true;
+                message.append('\n').append(getString(R.string.outbox_item_rejected, item.rejectedReason));
             }
-        });
+        }
+        AlertDialog.Builder builder = new AlertDialog.Builder(this)
+                .setTitle(R.string.outbox_dialog_title)
+                .setMessage(message)
+                .setPositiveButton(R.string.outbox_send_now, (d, w) -> {
+                    Outbox.schedule(this, ExistingWorkPolicy.REPLACE);
+                    Toast.makeText(this, Outbox.isOnline(this) ? R.string.outbox_sending
+                            : R.string.outbox_no_network, Toast.LENGTH_LONG).show();
+                })
+                .setNegativeButton(R.string.btn_cancel, null);
+        if (hasRejected) {
+            builder.setNeutralButton(R.string.outbox_delete_rejected, (d, w) -> new AlertDialog.Builder(this)
+                    .setMessage(R.string.outbox_delete_confirm)
+                    .setPositiveButton(R.string.btn_delete, (d2, w2) -> {
+                        Outbox.deleteRejected(this);
+                        updateOutboxLabel();
+                    })
+                    .setNegativeButton(R.string.btn_cancel, null)
+                    .show());
+        }
+        builder.show();
     }
 
     private void updateInstallerLabel() {
@@ -180,6 +250,8 @@ public class HouseListActivity extends AppCompatActivity {
         tvLoading.setText(R.string.house_list_loading);
 
         new Thread(() -> {
+            ArrayList<House> loaded = null;
+            boolean fromCache = false;
             try {
                 URL url = new URL(ServerConfig.BASE_URL + "/get_house_list");
                 HttpURLConnection conn = (HttpURLConnection) url.openConnection();
@@ -203,53 +275,98 @@ public class HouseListActivity extends AppCompatActivity {
                 reader.close();
                 conn.disconnect();
 
-                JSONArray array = new JSONArray(json.toString());
-                ArrayList<House> loaded = new ArrayList<>();
-
-                for (int i = 0; i < array.length(); i++) {
-                    JSONObject obj = array.getJSONObject(i);
-
-                    House house = new House();
-                    house.id = obj.getInt("id");
-                    house.city = obj.getString("City");
-                    house.address = obj.getString("address");
-
-                    // Задачи из дашборда: каждая задача = отдельная строка в списке
-                    JSONArray tasks = obj.optJSONArray("tasks");
-                    if (tasks == null || tasks.length() == 0) {
-                        loaded.add(house);
-                    } else {
-                        for (int t = 0; t < tasks.length(); t++) {
-                            JSONObject task = tasks.getJSONObject(t);
-                            loaded.add(house.withTask(
-                                    task.optString("device_type", null),
-                                    task.optString("action_type", null)
-                            ));
-                        }
-                    }
-                }
-
-                runOnUiThread(() -> {
-                    loading = false;
-                    tvLoading.setText(R.string.house_list_empty);
-                    houses.clear();
-                    houses.addAll(loaded);
-                    ArrayAdapter<House> adapter = new HouseAdapter(this, houses);
-                    listView.setAdapter(adapter);
-                });
+                loaded = parseHouses(json.toString());
+                // Запоминаем список: без связи (подвал) монтажник работает по нему
+                writeHouseCache(json.toString());
 
             } catch (Exception e) {
                 Log.e(TAG, "Ошибка загрузки домов", e);
+                try {
+                    String cached = readHouseCache();
+                    if (cached != null) {
+                        loaded = parseHouses(cached);
+                        fromCache = true;
+                    }
+                } catch (Exception cacheError) {
+                    Log.e(TAG, "Сохранённый список домов не читается", cacheError);
+                }
+            }
 
-                runOnUiThread(() -> {
-                    loading = false;
+            final ArrayList<House> result = loaded;
+            final boolean offline = fromCache;
+            runOnUiThread(() -> {
+                loading = false;
+                if (result == null) {
                     houses.clear();
                     listView.setAdapter(null);
                     tvLoading.setText(R.string.house_list_error);
                     Toast.makeText(this, R.string.house_list_load_failed, Toast.LENGTH_LONG).show();
-                });
-            }
+                    return;
+                }
+                tvLoading.setText(R.string.house_list_empty);
+                houses.clear();
+                houses.addAll(result);
+                ArrayAdapter<House> adapter = new HouseAdapter(this, houses);
+                listView.setAdapter(adapter);
+                if (offline) {
+                    Toast.makeText(this, R.string.house_list_offline, Toast.LENGTH_LONG).show();
+                }
+            });
         }).start();
+    }
+
+    private static ArrayList<House> parseHouses(String json) throws org.json.JSONException {
+        JSONArray array = new JSONArray(json);
+        ArrayList<House> loaded = new ArrayList<>();
+
+        for (int i = 0; i < array.length(); i++) {
+            JSONObject obj = array.getJSONObject(i);
+
+            House house = new House();
+            house.id = obj.getInt("id");
+            house.city = obj.getString("City");
+            house.address = obj.getString("address");
+
+            // Задачи из дашборда: каждая задача = отдельная строка в списке
+            JSONArray tasks = obj.optJSONArray("tasks");
+            if (tasks == null || tasks.length() == 0) {
+                loaded.add(house);
+            } else {
+                for (int t = 0; t < tasks.length(); t++) {
+                    JSONObject task = tasks.getJSONObject(t);
+                    loaded.add(house.withTask(
+                            task.optString("device_type", null),
+                            task.optString("action_type", null)
+                    ));
+                }
+            }
+        }
+        return loaded;
+    }
+
+    private File houseCacheFile() {
+        return new File(getFilesDir(), HOUSE_CACHE);
+    }
+
+    // Пишем во временный файл и переименовываем: оборванная запись не испортит старый список
+    private void writeHouseCache(String json) {
+        File target = houseCacheFile();
+        File tmp = new File(getFilesDir(), HOUSE_CACHE + ".tmp");
+        try (OutputStream out = new FileOutputStream(tmp)) {
+            out.write(json.getBytes(StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            Log.w(TAG, "Не удалось сохранить список домов", e);
+            return;
+        }
+        if (!tmp.renameTo(target)) {
+            Log.w(TAG, "Не удалось сохранить список домов: " + target);
+        }
+    }
+
+    private String readHouseCache() throws IOException {
+        File file = houseCacheFile();
+        if (!file.exists()) return null;
+        return Outbox.readAll(new FileInputStream(file));
     }
 
     private static class HouseAdapter extends ArrayAdapter<House> {

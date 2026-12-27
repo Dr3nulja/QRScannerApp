@@ -16,7 +16,6 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.camera.core.ImageAnalysis;
 import androidx.camera.core.TorchState;
 import androidx.camera.core.resolutionselector.ResolutionSelector;
@@ -39,7 +38,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 // Сканер на ML Kit: ZXing плохо читает мелкие DataMatrix (наклейки на счётчиках)
-public class ScanActivity extends AppCompatActivity {
+public class ScanActivity extends BaseActivity {
     public static final String EXTRA_RESULT = "SCAN_RESULT";
 
     private PreviewView previewView;

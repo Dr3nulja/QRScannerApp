@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Проверка, есть ли сеть: без неё отчёт сразу ложится в очередь -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature
         android:name="android.hardware.camera"
@@ -41,6 +43,12 @@
 
         <activity
             android:name=".MaintenanceActivity"
+            android:screenOrientation="portrait"
+            android:exported="false" />
+
+        <!-- Настройки: язык и размер шрифта (шестерёнка на главном экране) -->
+        <activity
+            android:name=".SettingsActivity"
             android:screenOrientation="portrait"
             android:exported="false" />
 

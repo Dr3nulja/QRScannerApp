@@ -8,14 +8,13 @@ import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 // Hooldus, шаг 1: вода или тепло + адрес вручную. Дальше — обычная форма (MainActivity),
 // которая отправляет всё в /insert_hooldus вместо /insert_dev_data
-public class MaintenanceActivity extends AppCompatActivity {
+public class MaintenanceActivity extends BaseActivity {
 
     public static final String EXTRA_KIND = "MAINTENANCE_KIND";
     public static final String EXTRA_ADDRESS = "MAINTENANCE_ADDRESS";

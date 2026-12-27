@@ -163,7 +163,7 @@
     <string name="photo_error">Pilti ei õnnestunud salvestada, proovi uuesti</string>
     <string name="save_success_cleared">Andmed saadetud! Vorm on järgmise korteri jaoks tühi.</string>
     <string name="server_error_code">Serveri viga (%1$d). Andmed jäid vormi alles, proovi uuesti.</string>
-    <string name="send_error_kept">Saatmine ebaõnnestus. Kontrolli internetti — andmed jäid vormi alles.</string>
+    <string name="send_error_kept">Saatmine ja telefoni salvestamine ebaõnnestusid — andmed jäid vormi alles.</string>
 
     <string-array translatable="false" name="radiator_type_options">
         <item>@string/not_selected</item>
@@ -222,4 +222,27 @@
     <string name="leave_confirm_message">Vorm on täitmata ja saatmata. Kui lahkud, sisestatud andmed, pildid ja allkiri kaovad.</string>
     <string name="btn_leave">Lahku</string>
     <string name="btn_stay">Jää vormi</string>
+
+    <!-- Šrifti suurus (Seaded) -->
+    <string name="font_size_label">Šrifti suurus</string>
+    <string name="settings_title">Seaded</string>
+    <string name="font_size_sample_label">Näidis</string>
+    <string name="font_size_sample">Paekaare tn 46, korter 12. Veearvesti paigaldus.</string>
+    <string name="font_size_percent" translatable="false">%1$d%%</string>
+
+    <!-- Saatmata aruanded: ilma internetita salvestatakse telefoni ja saadetakse hiljem ise -->
+    <string name="house_list_offline">Internetti pole — näitan viimati laaditud majade nimekirja</string>
+    <string name="outbox_summary">%1$s, krt %2$s · %3$s</string>
+    <string name="saved_offline_cleared">Ühendust pole: aruanne on telefonis ja saadetakse ise</string>
+    <string name="outbox_waiting">Telefonis ootab saatmist: %1$d — saadetakse ise, kui internet tekib</string>
+    <string name="outbox_rejected">Server ei võtnud vastu: %1$d — puuduta</string>
+    <string name="outbox_dialog_title">Saatmata aruanded</string>
+    <string name="outbox_dialog_message">Need aruanded on salvestatud telefoni. Need saadetakse ise, kui internet tekib, ka siis, kui rakendus on suletud.</string>
+    <string name="outbox_item_rejected">Server keeldus: %1$s</string>
+    <string name="outbox_send_now">Saada kohe</string>
+    <string name="outbox_sending">Saadan taustal…</string>
+    <string name="outbox_no_network">Internetti pole. Aruanded saadetakse, kui ühendus tekib.</string>
+    <string name="outbox_delete_rejected">Kustuta tagasi lükatud</string>
+    <string name="outbox_delete_confirm">Kustutada aruanded, mida server vastu ei võtnud? Neid ei saa taastada.</string>
+    <string name="btn_delete">Kustuta</string>
 </resources>
