@@ -24,6 +24,16 @@ public class QrParserTest {
     }
 
     @Test
+    public void serialFieldAfterGroupSeparatorAndBeforeDashSlashRule() {
+        // DataMatrix по стандарту: поля через невидимый GS (код 0x1D)
+        assertEquals("51768820", QrParser.parse("PWME5010N0011\u001D12D20230607\u001DS51768820"));
+        // Модель с «-» и «/» не должна сработать как E-ITN, если есть поле S
+        assertEquals("93064994", QrParser.parse("1PS55562-F128+31PWHE542-D291/A+S93064994"));
+        // Без поля S — как раньше: весь текст
+        assertEquals("1PS55562-F128+31PWHE542-D291", QrParser.parse("1PS55562-F128+31PWHE542-D291"));
+    }
+
+    @Test
     public void allocatorTakesNumberBetweenDashAndSlash() {
         assertEquals("00108732", QrParser.parse("0101-00108732/0623"));
     }
