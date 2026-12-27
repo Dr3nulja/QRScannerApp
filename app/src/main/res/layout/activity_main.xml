@@ -308,6 +308,39 @@
                         android:textColorHint="@color/elder_text_muted"
                         android:textSize="18sp" />
                 </LinearLayout>
+
+                <!-- Показание нового прибора: при установке и замене, водомер и распределитель -->
+                <LinearLayout
+                    android:id="@+id/newReadingGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:text="@string/hint_new_reading"
+                        android:textColor="@color/elder_text"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/etNewReading"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="60dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@android:drawable/edit_text"
+                        android:hint="@string/hint_new_reading"
+                        android:importantForAutofill="no"
+                        android:inputType="numberDecimal"
+                        android:padding="16dp"
+                        android:textColor="@color/elder_text"
+                        android:textColorHint="@color/elder_text_muted"
+                        android:textSize="18sp" />
+                </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

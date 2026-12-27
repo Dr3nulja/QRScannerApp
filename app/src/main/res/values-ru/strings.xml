@@ -47,6 +47,7 @@
     <string name="btn_scan">Сканировать QR</string>
 
     <string name="hint_last_reading">Последнее показание перед заменой</string>
+    <string name="hint_new_reading">Показание нового прибора</string>
 
     <string name="section_photos">Фото</string>
     <string name="hint_before">Фото до работ</string>
@@ -146,6 +147,7 @@
     <string name="warn_photo_after">Нет фото после работ</string>
     <string name="warn_signature">Нет подписи владельца</string>
     <string name="warn_last_reading">Нет последнего показания</string>
+    <string name="warn_new_reading">Нет показания нового прибора</string>
     <string name="btn_send_anyway">Отправить</string>
     <string name="camera_permission_needed">Разрешите приложению использовать камеру, чтобы фотографировать</string>
     <string name="camera_error">Не удалось открыть камеру</string>

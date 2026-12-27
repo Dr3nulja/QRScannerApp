@@ -40,7 +40,7 @@ import java.util.UUID;
 
 public class MainActivity extends BaseActivity {
 
-    private EditText etApartment, etQrId, etLastReading;
+    private EditText etApartment, etQrId, etLastReading, etNewReading;
     private EditText etKitchenComment, etBathroomComment;
     private EditText etAllocatorLocationComment, etAllocatorComment;
     private EditText etRadiatorTypeOther, etRadiatorPanelTypeOther, etRadiatorWidthOther, etRadiatorDepthOther, etRadiatorHeightOther, etRadiatorLengthOther;
@@ -55,7 +55,7 @@ public class MainActivity extends BaseActivity {
     private RadioGroup rgAllocatorLocation;
     private Spinner spRadiatorType, spRadiatorPanelType, spRadiatorWidth, spRadiatorDepth, spRadiatorHeight, spRadiatorLength;
 
-    private View waterMeterSection, allocatorSection, beforePhotoGroup, lastReadingGroup;
+    private View waterMeterSection, allocatorSection, beforePhotoGroup, lastReadingGroup, newReadingGroup;
 
     private ImageView imgBefore, imgAfter;
     private TextView tvBeforePlaceholder, tvAfterPlaceholder;
@@ -163,6 +163,7 @@ public class MainActivity extends BaseActivity {
         etApartment = findViewById(R.id.etApartment);
         etQrId = findViewById(R.id.etQrId);
         etLastReading = findViewById(R.id.etLastReading);
+        etNewReading = findViewById(R.id.etNewReading);
         etKitchenComment = findViewById(R.id.etKitchenComment);
         etBathroomComment = findViewById(R.id.etBathroomComment);
         etAllocatorLocationComment = findViewById(R.id.etAllocatorLocationComment);
@@ -203,6 +204,7 @@ public class MainActivity extends BaseActivity {
         allocatorSection = findViewById(R.id.allocatorSection);
         beforePhotoGroup = findViewById(R.id.beforePhotoGroup);
         lastReadingGroup = findViewById(R.id.lastReadingGroup);
+        newReadingGroup = findViewById(R.id.newReadingGroup);
 
         imgBefore = findViewById(R.id.imgBefore);
         imgAfter = findViewById(R.id.imgAfter);
@@ -261,6 +263,7 @@ public class MainActivity extends BaseActivity {
         addFieldComment(etApartment, "apartment");
         addFieldComment(findViewById(R.id.btnScan), "qr_id");
         addFieldComment(etLastReading, "last_reading");
+        addFieldComment(etNewReading, "new_reading");
         addFieldComment(rgDNType, "dn_type");
         addFieldComment(rgWaterType, "water_type");
         addFieldComment(rgSize, "size");
@@ -552,7 +555,13 @@ public class MainActivity extends BaseActivity {
         waterMeterSection.setVisibility(isWaterMeter ? View.VISIBLE : View.GONE);
         allocatorSection.setVisibility(isAllocator ? View.VISIBLE : View.GONE);
         lastReadingGroup.setVisibility(isWaterMeter && isReplace ? View.VISIBLE : View.GONE);
+        newReadingGroup.setVisibility(asksNewReading() ? View.VISIBLE : View.GONE);
         renumberSections();
+    }
+
+    // Показание нового прибора: при установке и при замене, у водомера и у распределителя
+    private boolean asksNewReading() {
+        return rgDeviceType.getCheckedRadioButtonId() != -1 && rgAction.getCheckedRadioButtonId() != -1;
     }
 
     // Нумерует только видимые разделы, чтобы не было пропусков (1, 2, 3...)
@@ -647,6 +656,7 @@ public class MainActivity extends BaseActivity {
         return !etApartment.getText().toString().trim().isEmpty()
                 || !etQrId.getText().toString().trim().isEmpty()
                 || !etLastReading.getText().toString().trim().isEmpty()
+                || !etNewReading.getText().toString().trim().isEmpty()
                 || beforeFile != null || afterFile != null
                 || signatureView.hasSignature();
     }
@@ -674,6 +684,7 @@ public class MainActivity extends BaseActivity {
         etApartment.setText("");
         etQrId.setText("");
         etLastReading.setText("");
+        etNewReading.setText("");
         etKitchenComment.setText("");
         etBathroomComment.setText("");
         etAllocatorLocationComment.setText("");
@@ -771,6 +782,9 @@ public class MainActivity extends BaseActivity {
         if (isReplace && isWaterMeter && etLastReading.getText().toString().trim().isEmpty()) {
             warnings.add(getString(R.string.warn_last_reading));
         }
+        if (asksNewReading() && etNewReading.getText().toString().trim().isEmpty()) {
+            warnings.add(getString(R.string.warn_new_reading));
+        }
         // Без галочки подпись не просим: она одна на квартиру и берётся у другого прибора
         if (cbAskSignature.isChecked() && !signatureView.hasSignature()) {
             warnings.add(getString(R.string.warn_signature));
@@ -822,6 +836,7 @@ public class MainActivity extends BaseActivity {
         data.put("apartment", etApartment.getText().toString().trim());
         data.put("qr_id", etQrId.getText().toString().trim());
         data.put("last_reading", isReplace ? etLastReading.getText().toString().trim() : "");
+        data.put("new_reading", etNewReading.getText().toString().trim());
         data.put("dn_type", dnType);
         data.put("water_type", waterType);
         data.put("size", getSelectedText(rgSize));

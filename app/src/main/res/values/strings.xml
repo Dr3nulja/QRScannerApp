@@ -53,6 +53,7 @@
     <string name="btn_scan">Skanni QR</string>
 
     <string name="hint_last_reading">Viimane näit enne vahetust</string>
+    <string name="hint_new_reading">Uue seadme näit</string>
 
     <string name="section_photos">Pildid</string>
     <string name="hint_before">Enne tööde pilt</string>
@@ -159,6 +160,7 @@
     <string name="warn_photo_after">Pärast tööde pilt puudub</string>
     <string name="warn_signature">Omaniku allkiri puudub</string>
     <string name="warn_last_reading">Viimane näit puudub</string>
+    <string name="warn_new_reading">Uue seadme näit puudub</string>
     <string name="btn_send_anyway">Saada</string>
     <string name="camera_permission_needed">Pildistamiseks luba rakendusel kaamerat kasutada</string>
     <string name="camera_error">Kaamerat ei õnnestunud avada</string>
