@@ -1,5 +1,6 @@
 package com.example.qrscannerapp;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
@@ -11,8 +12,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-// Hooldus, шаг 1: что обслуживаем + адрес вручную. Дальше — короткая форма (HooldusFormActivity),
-// она шлёт всё в /insert_hooldus
+// Hooldus, шаг 1: что обслуживаем + адрес вручную. Вода и тепло — обычная форма (MainActivity),
+// пломбы и термостат — короткая (HooldusFormActivity). Обе шлют в /insert_hooldus
 public class MaintenanceActivity extends BaseActivity {
 
     public static final String EXTRA_KIND = "MAINTENANCE_KIND";
@@ -80,9 +81,14 @@ public class MaintenanceActivity extends BaseActivity {
         else if (checked == R.id.rbMaintenanceThermostat) kind = KIND_THERMOSTAT;
         else kind = KIND_WATER;
 
-        // Экран остаётся под формой: «назад» из формы вернёт сюда с тем же адресом.
-        // Все виды — короткая форма; полная (MainActivity с EXTRA_KIND) осталась в коде
-        // и в бэкапе backup/full-form-*, если понадобится вернуть
-        startActivity(HooldusFormActivity.intent(this, kind, address));
+        // Экран остаётся под формой: «назад» из формы вернёт сюда с тем же адресом
+        if (KIND_SEALS.equals(kind) || KIND_THERMOSTAT.equals(kind)) {
+            startActivity(HooldusFormActivity.intent(this, kind, address));
+            return;
+        }
+        Intent intent = new Intent(this, MainActivity.class);
+        intent.putExtra(EXTRA_KIND, kind);
+        intent.putExtra(EXTRA_ADDRESS, address);
+        startActivity(intent);
     }
 }
