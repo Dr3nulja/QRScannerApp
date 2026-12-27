@@ -46,6 +46,13 @@
             android:screenOrientation="portrait"
             android:exported="false" />
 
+        <!-- Короткая форма Hooldus (пломбы, термостат) -->
+        <activity
+            android:name=".HooldusFormActivity"
+            android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="false" />
+
         <!-- Настройки: язык и размер шрифта (шестерёнка на главном экране) -->
         <activity
             android:name=".SettingsActivity"

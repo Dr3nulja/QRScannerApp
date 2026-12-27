@@ -5,7 +5,10 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Bundle;
+import android.text.method.ScrollingMovementMethod;
+import android.view.View;
 import android.widget.Button;
+import android.widget.TextView;
 
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -23,6 +26,7 @@ public class SignatureActivity extends BaseActivity {
 
     private static final String INPUT_FILE = "signature_input.png";
     private static final String RESULT_FILE = "signature_large.png";
+    private static final String EXTRA_STATEMENT = "SIGNATURE_STATEMENT";
 
     private SignatureView signatureView;
 
@@ -30,13 +34,20 @@ public class SignatureActivity extends BaseActivity {
      * Открыть большой экран; уже нарисованная маленькая подпись показывается и там
      */
     public static Intent intent(Context context, Bitmap current) {
+        return intent(context, current, null);
+    }
+
+    /**
+     * То же, но над полем подписи показан текст — жилец видит, под чем подписывается
+     */
+    public static Intent intent(Context context, Bitmap current, String statement) {
         File input = new File(context.getCacheDir(), INPUT_FILE);
         if (current != null) {
             writePng(current, input);
         } else {
             input.delete();
         }
-        return new Intent(context, SignatureActivity.class);
+        return new Intent(context, SignatureActivity.class).putExtra(EXTRA_STATEMENT, statement);
     }
 
     /**
@@ -60,6 +71,14 @@ public class SignatureActivity extends BaseActivity {
             view.setPadding(bars.left + dp(16), bars.top + dp(12), bars.right + dp(16), bars.bottom + dp(12));
             return insets;
         });
+
+        String statement = getIntent().getStringExtra(EXTRA_STATEMENT);
+        if (statement != null && !statement.trim().isEmpty()) {
+            TextView tvStatement = findViewById(R.id.tvSignatureStatement);
+            tvStatement.setText(statement);
+            tvStatement.setMovementMethod(new ScrollingMovementMethod());
+            tvStatement.setVisibility(View.VISIBLE);
+        }
 
         signatureView = findViewById(R.id.largeSignatureView);
         File input = new File(getCacheDir(), INPUT_FILE);

@@ -88,14 +88,13 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
-                    android:orientation="horizontal">
+                    android:orientation="vertical">
 
                     <RadioButton
                         android:id="@+id/rbMaintenanceWater"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
                         android:minHeight="56dp"
-                        android:layout_weight="1"
                         android:background="@drawable/btn_selection_gray_rounded"
                         android:buttonTint="@color/elder_primary"
                         android:gravity="center_vertical"
@@ -108,11 +107,10 @@
 
                     <RadioButton
                         android:id="@+id/rbMaintenanceHeat"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
                         android:minHeight="56dp"
-                        android:layout_marginStart="12dp"
-                        android:layout_weight="1"
+                        android:layout_marginTop="10dp"
                         android:background="@drawable/btn_selection_gray_rounded"
                         android:buttonTint="@color/elder_primary"
                         android:gravity="center_vertical"
@@ -120,6 +118,38 @@
                         android:paddingTop="6dp"
                         android:paddingBottom="6dp"
                         android:text="@string/maintenance_kind_heat"
+                        android:textColor="@color/elder_text"
+                        android:textSize="18sp" />
+
+                    <RadioButton
+                        android:id="@+id/rbMaintenanceSeals"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="56dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/btn_selection_gray_rounded"
+                        android:buttonTint="@color/elder_primary"
+                        android:gravity="center_vertical"
+                        android:paddingStart="18dp"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp"
+                        android:text="@string/maintenance_kind_seals"
+                        android:textColor="@color/elder_text"
+                        android:textSize="18sp" />
+
+                    <RadioButton
+                        android:id="@+id/rbMaintenanceThermostat"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="56dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/btn_selection_gray_rounded"
+                        android:buttonTint="@color/elder_primary"
+                        android:gravity="center_vertical"
+                        android:paddingStart="18dp"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp"
+                        android:text="@string/maintenance_kind_thermostat"
                         android:textColor="@color/elder_text"
                         android:textSize="18sp" />
                 </RadioGroup>

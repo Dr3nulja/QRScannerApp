@@ -2,13 +2,20 @@ package com.example.qrscannerapp;
 
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Path;
+import android.os.Bundle;
+import android.os.Parcelable;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.View;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
 
 public class SignatureView extends View {
 
@@ -113,6 +120,8 @@ public class SignatureView extends View {
         path.reset();
         pendingSignature = null;
         hasSignature = false;
+        File saved = stateFile();
+        if (saved != null) saved.delete();
         if (canvas != null) {
             canvas.drawColor(Color.WHITE);
         }
@@ -149,6 +158,45 @@ public class SignatureView extends View {
 
     public boolean hasSignature() {
         return hasSignature;
+    }
+
+    // Экран пересоздаётся (например, после поворота с большой подписи) — подпись не теряем.
+    // Картинка лежит файлом в кэше: в Bundle большая Bitmap не влезает.
+    @Override
+    protected Parcelable onSaveInstanceState() {
+        Bundle state = new Bundle();
+        state.putParcelable("super", super.onSaveInstanceState());
+        Bitmap signature = getSignatureBitmap();
+        File file = stateFile();
+        if (signature != null && file != null) {
+            try (FileOutputStream out = new FileOutputStream(file)) {
+                signature.compress(Bitmap.CompressFormat.PNG, 100, out);
+                state.putBoolean("signed", true);
+            } catch (IOException e) {
+                file.delete();
+            }
+        }
+        return state;
+    }
+
+    @Override
+    protected void onRestoreInstanceState(Parcelable state) {
+        if (!(state instanceof Bundle)) {
+            super.onRestoreInstanceState(state);
+            return;
+        }
+        Bundle bundle = (Bundle) state;
+        super.onRestoreInstanceState(bundle.getParcelable("super"));
+        File file = stateFile();
+        if (bundle.getBoolean("signed") && file != null && file.exists()) {
+            Bitmap signature = BitmapFactory.decodeFile(file.getAbsolutePath());
+            if (signature != null) setSignature(signature);
+        }
+    }
+
+    private File stateFile() {
+        if (getId() == NO_ID) return null;
+        return new File(getContext().getCacheDir(), "signature_state_" + getId() + ".png");
     }
 
     public Bitmap getSignatureBitmap() {

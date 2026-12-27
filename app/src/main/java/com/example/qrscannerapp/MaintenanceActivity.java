@@ -12,8 +12,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-// Hooldus, шаг 1: вода или тепло + адрес вручную. Дальше — обычная форма (MainActivity),
-// которая отправляет всё в /insert_hooldus вместо /insert_dev_data
+// Hooldus, шаг 1: что обслуживаем + адрес вручную. Вода и тепло — обычная форма (MainActivity),
+// пломбы и термостат — короткая (HooldusFormActivity). Обе шлют в /insert_hooldus
 public class MaintenanceActivity extends BaseActivity {
 
     public static final String EXTRA_KIND = "MAINTENANCE_KIND";
@@ -21,6 +21,16 @@ public class MaintenanceActivity extends BaseActivity {
 
     public static final String KIND_WATER = "water";
     public static final String KIND_HEAT = "heat";
+    public static final String KIND_SEALS = "seals";
+    public static final String KIND_THERMOSTAT = "thermostat";
+
+    /** Название вида Hooldus для заголовков. */
+    public static int kindLabelRes(String kind) {
+        if (KIND_HEAT.equals(kind)) return R.string.maintenance_kind_heat;
+        if (KIND_SEALS.equals(kind)) return R.string.maintenance_kind_seals;
+        if (KIND_THERMOSTAT.equals(kind)) return R.string.maintenance_kind_thermostat;
+        return R.string.maintenance_kind_water;
+    }
 
     private RadioGroup rgKind;
     private EditText etAddress;
@@ -65,9 +75,19 @@ public class MaintenanceActivity extends BaseActivity {
             return;
         }
 
+        String kind;
+        if (checked == R.id.rbMaintenanceHeat) kind = KIND_HEAT;
+        else if (checked == R.id.rbMaintenanceSeals) kind = KIND_SEALS;
+        else if (checked == R.id.rbMaintenanceThermostat) kind = KIND_THERMOSTAT;
+        else kind = KIND_WATER;
+
         // Экран остаётся под формой: «назад» из формы вернёт сюда с тем же адресом
+        if (KIND_SEALS.equals(kind) || KIND_THERMOSTAT.equals(kind)) {
+            startActivity(HooldusFormActivity.intent(this, kind, address));
+            return;
+        }
         Intent intent = new Intent(this, MainActivity.class);
-        intent.putExtra(EXTRA_KIND, checked == R.id.rbMaintenanceHeat ? KIND_HEAT : KIND_WATER);
+        intent.putExtra(EXTRA_KIND, kind);
         intent.putExtra(EXTRA_ADDRESS, address);
         startActivity(intent);
     }

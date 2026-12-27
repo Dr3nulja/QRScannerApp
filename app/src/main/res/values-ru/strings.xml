@@ -11,13 +11,15 @@
     <!-- Обслуживание -->
     <string name="btn_maintenance">Обслуживание</string>
     <string name="maintenance_title">Обслуживание</string>
-    <string name="maintenance_section_kind">1. Вода или отопление</string>
+    <string name="maintenance_section_kind">1. Что обслуживаем</string>
     <string name="maintenance_kind_water">Вода</string>
     <string name="maintenance_kind_heat">Отопление</string>
+    <string name="maintenance_kind_seals">Пломбы</string>
+    <string name="maintenance_kind_thermostat">Термостат</string>
     <string name="maintenance_section_address">2. Адрес</string>
     <string name="hint_maintenance_address">Улица, дом, город</string>
     <string name="btn_maintenance_next">Далее</string>
-    <string name="error_maintenance_kind">Выберите воду или отопление</string>
+    <string name="error_maintenance_kind">Выберите, что обслуживаете</string>
     <string name="error_maintenance_address">Введите адрес</string>
     <string name="maintenance_form_header">Обслуживание · %1$s\n%2$s</string>
     <string name="maintenance_sent_cleared">Обслуживание отправлено! Форма очищена для следующей квартиры.</string>
@@ -181,4 +183,22 @@
     <string name="outbox_delete_rejected">Удалить отклонённые</string>
     <string name="outbox_delete_confirm">Удалить отчёты, которые сервер не принял? Восстановить их будет нельзя.</string>
     <string name="btn_delete">Удалить</string>
+    <!-- Короткая форма Hooldus: квартира, что сделано / причина, фото, подпись -->
+    <string name="hooldus_form_title">Обслуживание · %1$s</string>
+    <string name="btn_hooldus_back">Назад</string>
+    <string name="hooldus_section_apartment">1. Квартира</string>
+    <string name="hooldus_section_work">2. Что сделано и материал</string>
+    <string name="hooldus_section_reason">2. Причина</string>
+    <string name="hint_hooldus_work">Что сделали, какой материал использовали</string>
+    <string name="hint_hooldus_reason">Почему проводилось обслуживание</string>
+    <string name="hooldus_section_photo">3. Фото</string>
+    <string name="btn_hooldus_photo">Сделать фото</string>
+    <string name="hooldus_section_signature">4. Подпись жильца</string>
+    <string name="hooldus_place_apartment">%1$s, кв. %2$s</string>
+    <string name="hooldus_statement_work">%1$s · %2$s\nЧто сделано и материал:\n%3$s</string>
+    <string name="hooldus_statement_reason">%1$s · %2$s\nПричина:\n%3$s</string>
+    <string name="error_hooldus_work">Напишите, что сделано и какой материал</string>
+    <string name="error_hooldus_reason">Напишите причину</string>
+    <string name="warn_hooldus_photo">Нет фото</string>
+    <string name="outbox_summary_hooldus">%1$s · %2$s, кв. %3$s</string>
 </resources>

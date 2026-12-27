@@ -14,13 +14,15 @@
     <!-- Hooldus -->
     <string name="btn_maintenance">Hooldus</string>
     <string name="maintenance_title">Hooldus</string>
-    <string name="maintenance_section_kind">1. Vesi või soojus</string>
+    <string name="maintenance_section_kind">1. Mida hooldame</string>
     <string name="maintenance_kind_water">Vesi</string>
     <string name="maintenance_kind_heat">Soojus</string>
+    <string name="maintenance_kind_seals">Plommid</string>
+    <string name="maintenance_kind_thermostat">Termostaat</string>
     <string name="maintenance_section_address">2. Aadress</string>
     <string name="hint_maintenance_address">Tänav, maja, linn</string>
     <string name="btn_maintenance_next">Edasi</string>
-    <string name="error_maintenance_kind">Vali vesi või soojus</string>
+    <string name="error_maintenance_kind">Vali, mida hooldad</string>
     <string name="error_maintenance_address">Sisesta aadress</string>
     <string name="maintenance_form_header">Hooldus · %1$s\n%2$s</string>
     <string name="maintenance_sent_cleared">Hooldus saadetud! Vorm on järgmise korteri jaoks tühi.</string>
@@ -245,4 +247,22 @@
     <string name="outbox_delete_rejected">Kustuta tagasi lükatud</string>
     <string name="outbox_delete_confirm">Kustutada aruanded, mida server vastu ei võtnud? Neid ei saa taastada.</string>
     <string name="btn_delete">Kustuta</string>
+    <!-- Lühike Hooldus vorm: korter, tehtud töö / põhjus, foto, allkiri -->
+    <string name="hooldus_form_title">Hooldus · %1$s</string>
+    <string name="btn_hooldus_back">Tagasi</string>
+    <string name="hooldus_section_apartment">1. Korter</string>
+    <string name="hooldus_section_work">2. Mis tehtud ja materjal</string>
+    <string name="hooldus_section_reason">2. Põhjus</string>
+    <string name="hint_hooldus_work">Mida tegid, mis materjali kasutasid</string>
+    <string name="hint_hooldus_reason">Miks hooldus tehti</string>
+    <string name="hooldus_section_photo">3. Foto</string>
+    <string name="btn_hooldus_photo">Tee foto</string>
+    <string name="hooldus_section_signature">4. Elaniku allkiri</string>
+    <string name="hooldus_place_apartment">%1$s, krt %2$s</string>
+    <string name="hooldus_statement_work">%1$s · %2$s\nTehtud töö ja materjal:\n%3$s</string>
+    <string name="hooldus_statement_reason">%1$s · %2$s\nPõhjus:\n%3$s</string>
+    <string name="error_hooldus_work">Kirjuta, mis tehtud ja mis materjal</string>
+    <string name="error_hooldus_reason">Kirjuta põhjus</string>
+    <string name="warn_hooldus_photo">Foto puudub</string>
+    <string name="outbox_summary_hooldus">%1$s · %2$s, krt %3$s</string>
 </resources>
